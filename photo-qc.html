@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo QC with Vision-Language Models | Febriana Misdianti</title>
+<meta name="description" content="A general view of using vision-language models to check photos against written standards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234f46e5'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EFM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misdianti.github.io/photo-qc.html">
+<meta property="og:title" content="Photo QC with Vision-Language Models | Febriana Misdianti">
+<meta property="og:description" content="A general view of using vision-language models to check photos against written standards.">
+<meta property="og:image" content="https://misdianti.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Theme init before paint: saved choice first, then OS preference.
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {
+    if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+  }
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+</script>
+<style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem); }
+  body { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+  /* Classic serif for the hero headline and section titles */
+  h1, h2 { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+  /* Plain, classic ampersand instead of Playfair's ornate one */
+  .amp { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+  :focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-white text-slate-600 antialiased dark:bg-slate-950 dark:text-slate-300">
+
+<!-- Header: logo, menu, Hire Me button -->
+<header class="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+    <a href="index.html#home" class="flex items-center gap-3 font-semibold text-slate-900 dark:text-white">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">FM</span>
+      <span class="hidden sm:inline">Febriana Misdianti</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Primary">
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#home">Home</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#about">About</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#experience">Experience</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#portfolio">Portfolio</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="theme" type="button" aria-label="Toggle light and dark mode" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Theme</button>
+      <a href="mailto:febriana.misdianti@gmail.com" class="hidden rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:inline-block">Hire Me</a>
+      <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-medium hover:bg-slate-100 md:hidden dark:border-slate-700 dark:hover:bg-slate-800">Menu</button>
+    </div>
+  </div>
+  <nav id="mobile" class="hidden border-t border-slate-100 px-5 py-4 text-sm font-medium md:hidden dark:border-slate-800" aria-label="Mobile">
+    <div class="grid gap-3"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#portfolio">Portfolio</a><a href="index.html#contact">Contact</a><a href="mailto:febriana.misdianti@gmail.com" class="font-semibold text-indigo-600">Hire Me</a></div>
+  </nav>
+</header>
+
+<main>
+  <section class="bg-slate-50 py-16 dark:bg-slate-900">
+    <div class="mx-auto max-w-4xl px-5">
+      <a href="index.html#portfolio" class="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400">← Back to portfolio</a>
+      <p class="mt-8 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Vision AI</p>
+      <h1 class="mt-2 text-4xl font-bold leading-[1.15] text-slate-900 dark:text-white">Photo QC with vision-language models</h1>
+      <p class="mt-5 max-w-2xl leading-relaxed">How vision-language models can help check photos against written standards, and keep people in control.</p>
+      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="rounded-full bg-white px-3 py-1 shadow-sm dark:bg-slate-800">Python</li><li class="rounded-full bg-white px-3 py-1 shadow-sm dark:bg-slate-800">Vision-language models</li></ul>
+      <div><dl class="mt-8 inline-flex flex-col-reverse rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs">project accuracy</dt><dd class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">92%</dd></dl></div>
+    </div>
+  </section>
+  <div class="py-6">
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">The challenge</h2><p class="mt-4 leading-relaxed">Many organisations collect photos to confirm that work was done properly. Reviewing them by hand is slow, and different reviewers can judge the same photo differently. Written standards often need judgment that simple image rules cannot capture.</p></section>
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Principles I find useful</h2><ul class="mt-6 grid gap-4 sm:grid-cols-2"><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Ask what is visible</h3><p class="mt-2 text-sm leading-relaxed">Have the model describe observations rather than give an overall opinion.</p></li><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Keep the decision explicit</h3><p class="mt-2 text-sm leading-relaxed">Business standards are easier to review and change when they are written outside the model.</p></li><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Ask for evidence</h3><p class="mt-2 text-sm leading-relaxed">A short reason next to each answer helps a reviewer spot mistakes.</p></li><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Measure before trusting</h3><p class="mt-2 text-sm leading-relaxed">Compare answers with labels checked by people, and keep people on the unclear cases.</p></li></ul></section>
+  <p class="mx-auto max-w-4xl px-5 pb-10 text-sm leading-relaxed">The principles above describe general practice. No client or employer is named.</p>
+  </div>
+  <section class="bg-indigo-600 py-16 text-center text-white">
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="text-2xl font-bold">Have photos that need checking?</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50" href="mailto:febriana.misdianti@gmail.com">Get in touch</a>
+        <a class="rounded-full border border-white/60 px-6 py-3 text-sm font-semibold hover:bg-white/10" href="index.html#portfolio">More projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-8 text-center text-sm">© <span id="year"></span> Febriana Misdianti</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+
+/* ============ BEHAVIOUR ============ */
+$('theme').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+});
+
+const menu = $('menu'), mobile = $('mobile');
+menu.addEventListener('click', () => {
+  const open = mobile.classList.toggle('hidden') === false;
+  menu.setAttribute('aria-expanded', String(open));
+});
+mobile.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mobile.classList.add('hidden'); menu.setAttribute('aria-expanded', 'false'); }));
+</script>
+</body>
+</html>
