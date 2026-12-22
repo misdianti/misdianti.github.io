@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quant Research Methodology | Febriana Misdianti</title>
+<meta name="description" content="A machine learning pipeline that studies breakout versus rejection on spot gold, with time-ordered validation and a forward test.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234f46e5'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EFM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misdianti.github.io/quant-research.html">
+<meta property="og:title" content="Quant Research Methodology | Febriana Misdianti">
+<meta property="og:description" content="A machine learning pipeline that studies breakout versus rejection on spot gold, with time-ordered validation and a forward test.">
+<meta property="og:image" content="https://misdianti.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Theme init before paint: saved choice first, then OS preference.
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {
+    if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+  }
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+</script>
+<style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem); }
+  body { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+  /* Classic serif for the hero headline and section titles */
+  h1, h2 { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+  /* Plain, classic ampersand instead of Playfair's ornate one */
+  .amp { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+  :focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-white text-slate-600 antialiased dark:bg-slate-950 dark:text-slate-300">
+
+<!-- Header: logo, menu, Hire Me button -->
+<header class="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+    <a href="index.html#home" class="flex items-center gap-3 font-semibold text-slate-900 dark:text-white">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">FM</span>
+      <span class="hidden sm:inline">Febriana Misdianti</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Primary">
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#home">Home</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#about">About</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#experience">Experience</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#portfolio">Portfolio</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="theme" type="button" aria-label="Toggle light and dark mode" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Theme</button>
+      <a href="mailto:febriana.misdianti@gmail.com" class="hidden rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:inline-block">Hire Me</a>
+      <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-medium hover:bg-slate-100 md:hidden dark:border-slate-700 dark:hover:bg-slate-800">Menu</button>
+    </div>
+  </div>
+  <nav id="mobile" class="hidden border-t border-slate-100 px-5 py-4 text-sm font-medium md:hidden dark:border-slate-800" aria-label="Mobile">
+    <div class="grid gap-3"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#portfolio">Portfolio</a><a href="index.html#contact">Contact</a><a href="mailto:febriana.misdianti@gmail.com" class="font-semibold text-indigo-600">Hire Me</a></div>
+  </nav>
+</header>
+
+<main>
+  <section class="bg-slate-50 py-16 dark:bg-slate-900">
+    <div class="mx-auto max-w-4xl px-5">
+      <a href="index.html#portfolio" class="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400">← Back to portfolio</a>
+      <p class="mt-8 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Independent research · Python · XGBoost</p>
+      <h1 class="mt-2 text-4xl font-bold leading-[1.15] text-slate-900 dark:text-white">Breakout or rejection: a walk-forward study on gold</h1>
+      <p class="mt-5 max-w-2xl leading-relaxed">A machine learning pipeline for directional signals, built to be evaluated in time order.</p>
+      <dl class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3"><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs">profit factor, forward test</dt><dd class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">1.30</dd></div><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs">win rate, forward test</dt><dd class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">56.5%</dd></div><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs">Sharpe ratio per trade</dt><dd class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">0.13</dd></div></dl>
+      <a href="https://github.com/misdianti/quant_research_methodology" target="_blank" rel="noopener" class="mt-8 inline-block rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-500">Methodology summary on GitHub</a>
+    </div>
+  </section>
+  <div class="py-6">
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">The question</h2><p class="mt-4 leading-relaxed">When price returns to a recent swing high or low, is it more likely to break through or be rejected? The research studies this on XAUUSD (spot gold) using hourly data from 2015 onwards. An XGBoost classifier estimates the probability, and only setups above a probability threshold become signals: breakout for long, rejection for short.</p></section>
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Pipeline</h2><div class="mt-6 grid gap-4 sm:grid-cols-2"><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Feature engineering</h3><p class="mt-2 text-sm leading-relaxed">Swing structure detection, technical indicators, entry trigger scanning and trade labelling.</p></div><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Modelling</h3><p class="mt-2 text-sm leading-relaxed">XGBoost with a time-ordered hyperparameter search, walk-forward validation and threshold tuning.</p></div><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Simulation</h3><p class="mt-2 text-sm leading-relaxed">Out-of-sample simulation, performance analysis and equity curve.</p></div></div></section>
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Guarding against false confidence</h2><ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-slate-400"><li>Features are taken from the candle before entry, so no future price reaches the model.</li><li>Data is split by time, never shuffled.</li><li>The hyperparameter search uses five time-series folds.</li><li>Walk-forward testing retrains quarterly on past data and scores the next quarter.</li><li>The forward test ran with no retraining or adjustment after January 2025.</li></ul></section>
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">What the model looks at</h2><p class="mt-4 leading-relaxed">Features cover swing structure, momentum (MACD and RSI), moving average spreads, Bollinger Band distances, recent candle shape, distance from the all-time high and calendar effects. Exact features and parameters are private.</p></section>
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Data splits</h2><div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><table class="w-full text-left text-sm"><thead><tr class="text-xs"><th scope="col" class="pb-2 pr-4 font-medium">Split</th><th scope="col" class="pb-2 pr-4 font-medium">Period</th><th scope="col" class="pb-2 pr-4 font-medium">Purpose</th></tr></thead><tbody><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Train</th><td class="py-3 pr-4">2015 to 2020</td><td class="py-3 pr-4">Model development</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Development test</th><td class="py-3 pr-4">2021</td><td class="py-3 pr-4">Threshold and hyperparameter validation</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Holdout</th><td class="py-3 pr-4">2023</td><td class="py-3 pr-4">Out-of-sample evaluation before deployment</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Forward test</th><td class="py-3 pr-4">January to September 2025</td><td class="py-3 pr-4">Out-of-sample, no retraining</td></tr></tbody></table></div></section>
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Forward test results</h2><div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><table class="w-full text-left text-sm"><thead><tr class="text-xs"><th scope="col" class="pb-2 pr-4 font-medium">Metric</th><th scope="col" class="pb-2 pr-4 font-medium">Value</th></tr></thead><tbody><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Win rate</th><td class="py-3 pr-4">56.5%</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Profit factor</th><td class="py-3 pr-4">1.30</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Expectancy</th><td class="py-3 pr-4">3.27 points per trade</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Annualised Sharpe ratio</th><td class="py-3 pr-4">2.31</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Maximum drawdown</th><td class="py-3 pr-4">4,050 points</td></tr><tr class="border-t border-slate-100 align-top dark:border-slate-800"><th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">Trades per year</th><td class="py-3 pr-4">about 307</td></tr></tbody></table></div></section>
+  <section class="mx-auto max-w-4xl px-5 py-8"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Reading these numbers honestly</h2><ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-slate-400"><li>The annualised Sharpe ratio owes much to trade frequency. Per trade it is 0.13.</li><li>The 2025 period coincided with a strong gold bull run, so long-side results may depend on that market. Short-side results are not reported separately.</li><li>A profit factor of 1.30 is a baseline. The main value of this iteration is a reproducible way to evaluate, not a claim of best performance.</li></ul></section>
+  <p class="mx-auto max-w-4xl px-5 py-6 text-sm leading-relaxed">This is a description of personal research, not investment advice. Past test results do not predict future performance.</p>
+  </div>
+  <section class="bg-indigo-600 py-16 text-center text-white">
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="text-2xl font-bold">Want to discuss the evaluation approach?</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50" href="mailto:febriana.misdianti@gmail.com">Get in touch</a>
+        <a class="rounded-full border border-white/60 px-6 py-3 text-sm font-semibold hover:bg-white/10" href="index.html#portfolio">More projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-8 text-center text-sm">© <span id="year"></span> Febriana Misdianti</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+
+/* ============ BEHAVIOUR ============ */
+$('theme').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+});
+
+const menu = $('menu'), mobile = $('mobile');
+menu.addEventListener('click', () => {
+  const open = mobile.classList.toggle('hidden') === false;
+  menu.setAttribute('aria-expanded', String(open));
+});
+mobile.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mobile.classList.add('hidden'); menu.setAttribute('aria-expanded', 'false'); }));
+</script>
+</body>
+</html>
