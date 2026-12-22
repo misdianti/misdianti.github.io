@@ -8,7 +8,7 @@ A responsive portfolio website for a Data & Analytics Leader and Senior Data Sci
 
 - **Home:** introduction, portrait and headline outcomes
 - **About Me:** summary and technical expertise
-- **What I Do:** fraud and risk ML, data quality and governance, experimentation and analytics
+- **What I Do:** fraud and risk ML, LLM and vision AI, data quality and governance, experimentation and analytics
 - **Work Experience:** timeline of roles from 2013 to the present
 - **My Portfolio:** featured projects and case studies
 - **Education & Publications:** degrees and published work
@@ -62,7 +62,7 @@ All editable content sits at the top of the `<script>` block, under the comment 
 | `PHOTO` | Hero portrait. Paste a `data:image/jpeg;base64,...` string. Aim for about 800 px wide and under 150 KB. |
 | `OUTCOMES` | The "Measured outcomes" card in the hero |
 | `SKILLS` | Technical expertise groups |
-| `SERVICES` | The three "What I Do" cards |
+| `SERVICES` | The four "What I Do" cards |
 | `EXPERIENCE` | Timeline entries (role, organization, dates, bullet points) |
 | `PROJECTS` | Portfolio cards (name, description, tags, link) |
 
