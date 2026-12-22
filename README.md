@@ -12,7 +12,7 @@ A responsive, single-file portfolio website for a Data & Analytics Leader and Se
 - **Work Experience:** timeline of roles from 2013 to the present
 - **My Portfolio:** featured projects and case studies
 - **Education & Publications:** degrees and published work
-- **Stay In Touch:** email, phone, LinkedIn and GitHub
+- **Stay In Touch:** email, CV download (`Febriana-Misdianti-CV.pdf`), phone, LinkedIn and GitHub
 
 ## Features
 
