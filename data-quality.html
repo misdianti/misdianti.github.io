@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Quality Management, 12% to 98% | Febriana Misdianti</title>
+<meta name="description" content="How a data quality framework took SIPLah, a national education system, from a 12% score to 98%, then extended to ARKAS and Dapodik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234f46e5'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EFM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misdianti.github.io/data-quality.html">
+<meta property="og:title" content="Data Quality Management, 12% to 98% | Febriana Misdianti">
+<meta property="og:description" content="How a data quality framework took SIPLah, a national education system, from a 12% score to 98%, then extended to ARKAS and Dapodik.">
+<meta property="og:image" content="https://misdianti.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Theme init before paint: saved choice first, then OS preference.
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {
+    if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+  }
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+</script>
+<style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem); }
+  body { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+  /* Classic serif for the hero headline and section titles */
+  h1, h2 { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+  /* Plain, classic ampersand instead of Playfair's ornate one */
+  .amp { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+  :focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-white text-slate-600 antialiased dark:bg-slate-950 dark:text-slate-300">
+
+<!-- Header: logo, menu, Hire Me button -->
+<header class="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+    <a href="index.html#home" class="flex items-center gap-3 font-semibold text-slate-900 dark:text-white">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">FM</span>
+      <span class="hidden sm:inline">Febriana Misdianti</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Primary">
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#home">Home</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#about">About</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#experience">Experience</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#portfolio">Portfolio</a>
+      <a class="hover:text-indigo-600 dark:hover:text-indigo-400" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="theme" type="button" aria-label="Toggle light and dark mode" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Theme</button>
+      <a href="mailto:febriana.misdianti@gmail.com" class="hidden rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 sm:inline-block">Hire Me</a>
+      <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-medium hover:bg-slate-100 md:hidden dark:border-slate-700 dark:hover:bg-slate-800">Menu</button>
+    </div>
+  </div>
+  <nav id="mobile" class="hidden border-t border-slate-100 px-5 py-4 text-sm font-medium md:hidden dark:border-slate-800" aria-label="Mobile">
+    <div class="grid gap-3"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#portfolio">Portfolio</a><a href="index.html#contact">Contact</a><a href="mailto:febriana.misdianti@gmail.com" class="font-semibold text-indigo-600">Hire Me</a></div>
+  </nav>
+</header>
+
+<main>
+  <section class="bg-slate-50 py-16 dark:bg-slate-900">
+    <div class="mx-auto max-w-4xl px-5">
+      <a href="index.html#portfolio" class="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400">← Back to portfolio</a>
+      <p class="mt-8 text-xs font-semibold text-indigo-600 dark:text-indigo-400">GovTech Edu · Data Quality &amp; Governance</p>
+      <h1 class="mt-2 text-4xl font-bold leading-[1.15] text-slate-900 dark:text-white">Raising national education data quality from 12% to 98%</h1>
+      <p class="mt-5 max-w-2xl leading-relaxed">A data quality management framework built from scratch for SIPLah, then extended to ARKAS and Dapodik.</p>
+      <dl class="mt-5 max-w-2xl space-y-2 border-l-2 border-indigo-200 pl-4 text-sm leading-relaxed dark:border-indigo-800"><div><dt class="inline font-semibold text-slate-900 dark:text-white">SIPLah:</dt> <dd class="inline">The education ministry’s online marketplace where schools buy goods and services.</dd></div><div><dt class="inline font-semibold text-slate-900 dark:text-white">ARKAS:</dt> <dd class="inline">The application schools use to plan and report their budgets.</dd></div><div><dt class="inline font-semibold text-slate-900 dark:text-white">Dapodik:</dt> <dd class="inline">The national education database of schools, students and teachers.</dd></div></dl>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed"><strong class="text-slate-900 dark:text-white">My role:</strong> I pioneered the work. I designed the framework and metrics, pitched it to decision makers and led the team.</p>
+      <dl class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4"><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs leading-snug">SIPLah score in the first 3 months</dt><dd class="whitespace-nowrap text-2xl font-bold text-indigo-600 dark:text-indigo-400">12% → 85%</dd></div><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs leading-snug">SIPLah score within a year</dt><dd class="whitespace-nowrap text-2xl font-bold text-indigo-600 dark:text-indigo-400">98%</dd></div><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs leading-snug">quality metrics on SIPLah</dt><dd class="whitespace-nowrap text-2xl font-bold text-indigo-600 dark:text-indigo-400">200+</dd></div><div class="flex flex-col-reverse justify-end rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800"><dt class="mt-1 text-xs leading-snug">on SIPLah, ARKAS and Dapodik</dt><dd class="whitespace-nowrap text-2xl font-bold text-indigo-600 dark:text-indigo-400">&gt;95%</dd></div></dl>
+    </div>
+  </section>
+  <div class="py-6">
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">The problem</h2><p class="mt-4 leading-relaxed">We set out to analyse existing data to support a policy decision. The data was so poor that we could barely get anything right. A sample check with a simple framework covering integrity, consistency, uniqueness, completeness and validity confirmed it.</p></section>
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Making the case</h2><p class="mt-4 leading-relaxed">I pitched decision makers that fixing data quality was far more important than other work, especially if our system was to integrate with other ministries. They agreed, and we ran full data quality management across those dimensions.</p></section>
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">The framework</h2><div class="mt-6 grid gap-4 sm:grid-cols-2"><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Validity</h3><p class="mt-2 text-sm leading-relaxed">Validated, regularly updated records reduce systemic errors.</p><p class="mt-4 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Example check</p><p class="mt-1 text-sm leading-relaxed">A teacher’s national ID number is checked against the civil registry, confirming the identity exists and matches, before payroll or certification is processed.</p></div><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Completeness</h3><p class="mt-2 text-sm leading-relaxed">Complete datasets allow fairer and more robust analysis.</p><p class="mt-4 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Example check</p><p class="mt-1 text-sm leading-relaxed">Employment status, certification level, school assignment and region cannot be left blank. Incomplete records are flagged before submission.</p></div><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Consistency</h3><p class="mt-2 text-sm leading-relaxed">Harmonised formats prevent fragmented models and conflicting meanings.</p><p class="mt-4 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Example check</p><p class="mt-1 text-sm leading-relaxed">School, teacher and regional IDs must match across tables and systems, so datasets join without manual reconciliation.</p></div><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Uniqueness</h3><p class="mt-2 text-sm leading-relaxed">Entity resolution and deduplication stop double counting.</p><p class="mt-4 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Example check</p><p class="mt-1 text-sm leading-relaxed">A teacher registered in several systems is recognised as one person, so staffing statistics and eligibility checks count them once.</p></div><div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><h3 class="text-base font-semibold text-slate-900 dark:text-white">Integrity</h3><p class="mt-2 text-sm leading-relaxed">Relationships between records must hold.</p><p class="mt-4 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Example check</p><p class="mt-1 text-sm leading-relaxed">Every procurement transaction links to a school and a vendor that exist in the master data, leaving no orphaned records.</p></div></div><h3 class="mt-8 text-base font-semibold text-slate-900 dark:text-white">Scoring and accountability</h3><ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-slate-400"><li>Every metric has a person in charge.</li><li>SIPLah and ARKAS scores are a simple average of their metrics.</li><li>Dapodik weights metrics by importance.</li></ul></section>
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">How it ran</h2><p class="mt-4 leading-relaxed">The system was built from scratch on BigQuery, with results in Looker Studio. The routine was a loop: the people who own and produce the data fixed it, and our team of analysts monitored.</p><ol class="mt-6 grid gap-4 sm:grid-cols-2"><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Step 1</p><h3 class="mt-1 text-base font-semibold text-slate-900 dark:text-white">Measure</h3><p class="mt-2 text-sm leading-relaxed">Metrics run in BigQuery across the five dimensions.</p></li><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Step 2</p><h3 class="mt-1 text-base font-semibold text-slate-900 dark:text-white">Show</h3><p class="mt-2 text-sm leading-relaxed">Scores appear on a Looker Studio dashboard, each metric with a named person in charge.</p></li><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Step 3</p><h3 class="mt-1 text-base font-semibold text-slate-900 dark:text-white">Fix</h3><p class="mt-2 text-sm leading-relaxed">Stakeholders, data owners and data producers correct the data.</p></li><li class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800"><p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Step 4</p><h3 class="mt-1 text-base font-semibold text-slate-900 dark:text-white">Monitor</h3><p class="mt-2 text-sm leading-relaxed">The data quality team tracks the scores and coordinates the follow-up.</p></li></ol></section>
+  <section class="mx-auto max-w-4xl px-5 py-10" aria-labelledby="dash-title">
+    <h2 id="dash-title" class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard mock-up</h2>
+    <p class="mt-4 leading-relaxed">A simplified sketch of how scores can be followed by dimension, by person in charge (PIC) and metric by metric. <strong class="text-slate-900 dark:text-white">All data below is illustrative sample data</strong>, not results from any real system.</p>
+    <div class="mt-6 rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200">Illustrative sample data</span>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold" role="group" aria-label="Group scores by">
+          <button type="button" data-group="dim" class="rounded-full border px-4 py-2">By dimension</button>
+          <button type="button" data-group="pic" class="rounded-full border px-4 py-2">By PIC</button>
+          <button type="button" data-group="metric" class="rounded-full border px-4 py-2">By metric</button>
+        </div>
+      </div>
+      <dl id="dashTiles" class="mt-5 grid grid-cols-3 gap-3"></dl>
+      <table class="mt-6 w-full text-sm">
+        <thead><tr class="text-left text-xs">
+          <th scope="col" id="dashGroup" class="pb-2 pr-3 font-medium"></th>
+          <th scope="col" class="pb-2 font-medium" id="dashScore">Score (simple average)</th>
+          <th scope="col" id="dashCount" class="pb-2 pl-3 text-right font-medium">Metrics</th>
+        </tr></thead>
+        <tbody id="dashRows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="mx-auto max-w-4xl px-5 py-10"><h2 class="text-2xl font-bold text-slate-900 dark:text-white">Impact</h2><ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-slate-400"><li>SIPLah rose from 12% to 85% in three months and to 98% within a year.</li><li>The framework was applied to ARKAS and Dapodik, and all three systems score above 95%.</li><li>The policy analysis was completed and led to multiple policies.</li><li>The system was integrated with multiple ministries.</li></ul></section>
+  </div>
+  <section class="bg-indigo-600 py-16 text-center text-white">
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="text-2xl font-bold">Facing a similar data quality problem?</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50" href="mailto:febriana.misdianti@gmail.com">Get in touch</a>
+        <a class="rounded-full border border-white/60 px-6 py-3 text-sm font-semibold hover:bg-white/10" href="index.html#portfolio">More projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-8 text-center text-sm">© <span id="year"></span> Febriana Misdianti</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+
+/* ============ DASHBOARD MOCK-UP (illustrative sample data only) ============ */
+// One row per sample metric: [dimension, PIC, score, metric name]
+const SAMPLE = [
+  ['Validity', 'PIC A', 91, 'Teacher ID matches civil registry'], ['Validity', 'PIC B', 84, 'School record updated this year'], ['Validity', 'PIC C', 88, 'Transaction date is valid'],
+  ['Completeness', 'PIC A', 97, 'Employment status is filled'], ['Completeness', 'PIC C', 93, 'Certification level is filled'], ['Completeness', 'PIC D', 95, 'School assignment is filled'],
+  ['Consistency', 'PIC B', 79, 'School ID matches across tables'], ['Consistency', 'PIC C', 86, 'Teacher ID matches across tables'], ['Consistency', 'PIC D', 90, 'Region code follows standard format'],
+  ['Uniqueness', 'PIC A', 99, 'One record per teacher'], ['Uniqueness', 'PIC B', 94, 'One record per school'],
+  ['Integrity', 'PIC C', 82, 'Transaction links to a known school'], ['Integrity', 'PIC D', 87, 'Transaction links to a known vendor']
+];
+const average = (rows) => Math.round(rows.reduce((sum, r) => sum + r[2], 0) / rows.length);
+
+$('dashTiles').innerHTML = [['Overall score', average(SAMPLE) + '%'], ['Metrics tracked', SAMPLE.length], ['Metrics below 90%', SAMPLE.filter((r) => r[2] < 90).length]]
+  .map(([label, value]) => `<div class="flex flex-col-reverse justify-end rounded-xl bg-slate-50 p-3 dark:bg-slate-900"><dt class="text-xs leading-snug">${label}</dt><dd class="text-xl font-bold text-slate-900 dark:text-white">${value}</dd></div>`).join('');
+
+function showGroup(group) {
+  const column = { dim: 0, pic: 1, metric: 3 }[group];
+  const single = group === 'metric';
+  const names = [...new Set(SAMPLE.map((r) => r[column]))];
+  // Lowest score first, so the area needing follow-up is at the top.
+  const rows = names.map((name) => { const m = SAMPLE.filter((r) => r[column] === name); return { name, score: average(m), count: m.length, detail: single ? m[0][0] + ' · ' + m[0][1] : '' }; })
+    .sort((a, b) => a.score - b.score);
+  $('dashGroup').textContent = { dim: 'Dimension', pic: 'PIC', metric: 'Metric' }[group];
+  $('dashScore').textContent = single ? 'Score' : 'Score (simple average)';
+  $('dashCount').classList.toggle('hidden', single);
+  $('dashRows').innerHTML = rows.map((r) => `
+    <tr class="border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900">
+      <th scope="row" class="py-3 pr-3 text-left font-medium text-slate-900 dark:text-white ${single ? 'min-w-[9rem] sm:min-w-[18rem]' : 'whitespace-nowrap'}">${r.name}${single ? `<span class="block text-xs font-normal text-slate-500 dark:text-slate-400">${r.detail}</span>` : ''}</th>
+      <td class="w-full py-3"><div class="flex items-center gap-2"><div class="flex-1" aria-hidden="true"><div class="h-3 rounded-r bg-indigo-600 dark:bg-indigo-400" style="width:${r.score}%"></div></div><span class="w-9 text-right tabular-nums">${r.score}%</span></div></td>
+      ${single ? '' : `<td class="py-3 pl-3 text-right tabular-nums">${r.count}</td>`}
+    </tr>`).join('');
+  document.querySelectorAll('[data-group]').forEach((b) => {
+    const on = b.dataset.group === group;
+    b.setAttribute('aria-pressed', String(on));
+    b.className = 'rounded-full border px-4 py-2 ' + (on ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800');
+  });
+}
+document.querySelectorAll('[data-group]').forEach((b) => b.addEventListener('click', () => showGroup(b.dataset.group)));
+showGroup('dim');
+
+/* ============ BEHAVIOUR ============ */
+$('theme').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+});
+
+const menu = $('menu'), mobile = $('mobile');
+menu.addEventListener('click', () => {
+  const open = mobile.classList.toggle('hidden') === false;
+  menu.setAttribute('aria-expanded', String(open));
+});
+mobile.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mobile.classList.add('hidden'); menu.setAttribute('aria-expanded', 'false'); }));
+</script>
+</body>
+</html>
