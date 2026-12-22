@@ -1,6 +1,6 @@
 # Febriana Misdianti | Personal Portfolio
 
-A responsive, single-file portfolio website for a Senior Data Scientist and Data & Analytics Leader with 12+ years of experience in fintech, e-commerce and the public sector.
+A responsive, single-file portfolio website for a Data & Analytics Leader and Senior Data Scientist with 12+ years of experience in fintech, e-commerce and the public sector.
 
 **Live site:** [misdianti.github.io](https://misdianti.github.io/)
 
@@ -32,8 +32,9 @@ A responsive, single-file portfolio website for a Senior Data Scientist and Data
 
 ```
 .
-├── index.html   # the entire site (markup, styles, content and scripts)
-├── .nojekyll    # tells GitHub Pages to serve files as they are, with no Jekyll build
+├── index.html     # the entire site (markup, styles, content and scripts)
+├── og-image.jpg   # preview image shown when the link is shared
+├── .nojekyll      # tells GitHub Pages to serve files as they are, with no Jekyll build
 └── README.md
 ```
 
@@ -67,7 +68,7 @@ Contact details, education and publications are written directly in the HTML. Se
 
 The repository is named `misdianti.github.io`, so GitHub serves it at the root address `https://misdianti.github.io/`.
 
-1. Push `index.html`, `.nojekyll` and `README.md` to the `main` branch.
+1. Push `index.html`, `og-image.jpg`, `.nojekyll` and `README.md` to the `main` branch.
 2. Open **Settings > Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save.
 4. Wait for the **pages build and deployment** run in the **Actions** tab to finish. The site updates within a few minutes.
